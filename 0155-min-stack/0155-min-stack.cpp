@@ -27,7 +27,7 @@ public:
         x = st.top();
         st.pop();
         if (x < min) {
-            min = 2 * min - x;
+            min = 2ll * min - x;
         }
     }
 
