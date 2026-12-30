@@ -1,34 +1,25 @@
 class Solution {
 public:
     string kthDistinct(vector<string>& arr, int k) {
-        int n = arr.size();
-        vector<string> distinctStrings;
+        unordered_map<string, int> frequencyMap;
 
-        // Iterate through each string in the array
-        for (int i = 0; i < n; i++) {
-            string currentString = arr[i];
-            bool isDistinct = true;
+        // First pass: Populate the frequency map
+        for (string& str : arr) {
+            frequencyMap[str]++;
+        }
 
+        // Second pass: Find the k-th distinct string
+        for (string& str : arr) {
             // Check if the current string is distinct
-            for (int j = 0; j < n; j++) {
-                if (j == i) continue;  // Skip comparing with itself
-                if (arr[j] == currentString) {
-                    isDistinct = false;
-                    break;
-                }
+            if (frequencyMap[str] == 1) {
+                k--;
             }
-
-            // If the string is distinct, add it to the vector
-            if (isDistinct) {
-                distinctStrings.push_back(currentString);
+            // When k reaches 0, we have found the k-th distinct string
+            if (k == 0) {
+                return str;
             }
         }
 
-        // Check if there are enough distinct strings
-        if (distinctStrings.size() < k) {
-            return "";
-        }
-
-        return distinctStrings[k - 1];
+        return "";
     }
 };
